@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flappy Bird Clone</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">Flappy</div>
+        <div class="controls">
+          <label class="control" for="bgSelect">
+            <span class="controlLabel">Background</span>
+            <select id="bgSelect" class="select" name="background">
+              <option value="static_grid">Static Grid</option>
+              <option value="synthwave" selected>Synthwave Grid</option>
+              <option value="gray">Gray</option>
+              <option value="sunset">Sunset</option>
+            </select>
+          </label>
+
+          <label class="control" for="difficultySelect">
+            <span class="controlLabel">Difficulty</span>
+            <select id="difficultySelect" class="select" name="difficulty">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+
+          <button id="muteBtn" class="btn toggle" type="button" aria-pressed="false">Mute</button>
+        </div>
+        <div class="hud">
+          <div class="hudItem"><span class="hudLabel">Score</span><span id="score" class="hudValue">0</span></div>
+          <div class="hudItem"><span class="hudLabel">Best</span><span id="best" class="hudValue">0</span></div>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Game">
+        <canvas id="game" width="960" height="540"></canvas>
+
+        <div id="overlay" class="overlay" role="status" aria-live="polite">
+          <div class="card">
+            <h1 id="title" class="title">Flappy Bird</h1>
+            <p id="subtitle" class="subtitle">Press Space / Click / Tap to flap</p>
+            <div class="actions">
+              <button id="startBtn" class="btn primary" type="button">Start</button>
+              <button id="restartBtn" class="btn" type="button" hidden>Restart</button>
+            </div>
+            <p class="hint">Tip: press <kbd>R</kbd> to restart anytime</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Controls: Space / Click / Tap</span>
+        <span>Restart: R</span>
+      </footer>
+    </main>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
